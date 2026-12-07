@@ -1,0 +1,39 @@
+What Is an RDBMS?
+
+An RDBMS, or relational database management system, is software that stores, organizes, and manages information in a structured form. It arranges data into tables made up of rows and columns. Each row represents one record, and each column represents a property of that record. For example, a Customers table might contain a row for each customer and columns for a customer number, name, email address, and city.
+
+The word “relational” refers to the way tables can be connected. A store might keep customer details in one table and purchase details in another. Rather than copying a customer’s name and address into every purchase record, each purchase can refer to the customer’s unique ID. The database can use that connection to retrieve related information when needed. This organization helps reduce repeated data and makes information easier to maintain.
+
+Tables, keys, and relationships
+
+Tables are defined with columns and data types. A column might hold text, a number, a date, or a yes-or-no value. Defining these types gives the database a consistent structure and helps prevent unsuitable values from being entered. A table’s rows are records; for example, each row in a Products table might describe one item, including its product ID, name, and price.
+
+Keys identify records and link tables together. A primary key uniquely identifies each row in a table. In a Customers table, CustomerID could serve as the primary key. A foreign key is a column that refers to a key in another table. An Orders table could include CustomerID as a foreign key, showing which customer placed each order. The database can enforce this relationship so an order cannot refer to a customer that does not exist.
+
+Relationships can be one-to-one, one-to-many, or many-to-many. One customer may place many orders, which is a one-to-many relationship. A student may take several courses, and each course may have several students. This many-to-many relationship is commonly represented by a third table, such as Enrollments, with links to both Students and Courses. These connections let a database represent real-world information without storing everything in one oversized table.
+
+SQL and everyday database operations
+
+Many relational database systems use SQL, short for Structured Query Language. SQL provides commands for creating tables, adding records, changing data, removing records, and asking questions of the database. A query can select only the information needed, filter results according to conditions, sort them, calculate totals, or combine data from related tables.
+
+For example, an online shop can use a query to find all orders for a particular customer and display each order’s date and total. The customer and order information can remain in separate tables, while a join combines the matching records in the result. SQL is widely used by application developers, database administrators, analysts, and reporting tools to interact with relational data.
+
+There are several well-known RDBMS products, including PostgreSQL, MySQL, Microsoft SQL Server, Oracle Database, and SQLite. They share relational concepts but differ in their features, cost, deployment options, and suitability for particular workloads. SQLite is often used inside small or local applications, while database servers such as PostgreSQL or SQL Server can support many users and applications at once.
+
+Accuracy, transactions, and security
+
+An RDBMS can enforce rules that protect the accuracy of stored information. Constraints can require a value, prevent duplicate entries, restrict values to an acceptable range, or ensure that a reference points to an existing record. For instance, a database might require every order to have a date and a valid customer ID. These checks are important because reliable reports and applications depend on reliable underlying data.
+
+A transaction groups related operations so they are handled as one unit. Consider transferring money between two bank accounts: the system must subtract from one account and add the same amount to the other. If only one change were saved, the account records would be wrong. With a transaction, either all required changes succeed, or the database can roll them back. Many systems describe transaction reliability through ACID: atomicity, consistency, isolation, and durability. These principles help preserve correct results even when multiple users are working or an unexpected problem occurs.
+
+RDBMS software also provides tools for controlling access. Administrators can grant users different permissions, such as the ability to read records without changing them. Backups and recovery features help restore data after accidental deletion or system failure. Together, these capabilities make relational databases useful for information that needs to be protected and maintained over time.
+
+Benefits, uses, and limitations
+
+Relational databases are used in many everyday systems: online shopping, banking, appointment scheduling, inventory tracking, school administration, accounting, and customer management. They are especially useful when information has a clear structure and relationships between records matter. Their query capabilities make it possible to produce reports, such as monthly sales totals or a list of products that need restocking.
+
+Careful design makes an RDBMS more effective. Designers decide what tables are needed, which fields belong in each table, and how records should be connected. Normalization is a group of design practices that helps limit unnecessary duplication. Keeping a customer’s contact details in one Customers record, for example, avoids having to update the same address in many separate orders. Sometimes systems deliberately store summaries or duplicated data to make frequent reports faster, but such choices should be made with the trade-offs understood.
+
+Relational databases are not ideal for every type of data or workload. Their defined tables and rules are a strong fit for structured information, but data that changes shape frequently or has highly specialized relationships may be easier to handle with other technologies. Large-scale applications may also combine relational databases with other storage systems. The appropriate choice depends on the information, consistency requirements, expected workload, and application design.
+
+In summary, an RDBMS is software for managing structured data in related tables. Tables organize records, keys identify and connect them, and SQL provides a standard way to work with the information. Constraints, transactions, access controls, and recovery features help keep data dependable. These fundamentals explain why relational database systems remain a common foundation for business software and many services used every day.
