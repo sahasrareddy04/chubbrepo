@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ink-dark: #18181b;
+    --terracotta: #c2410c;
+    --terracotta-soft: #fff7ed;
+    --terracotta-border: #fed7aa;
+    --canvas-bg: #f6f4f0;
+    --card-bg: #ffffff;
+    --nav-bg: #27272a;
+    --text-main: #27272a;
+    --text-muted: #52525b;
+    --divider: #e7e5e4;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--text-main);
+    background-color: var(--canvas-bg);
+    line-height: 1.6;
+}
+
+/* Top Warm Charcoal-to-Terracotta Gradient Banner */
+.hero-banner {
+    background: linear-gradient(120deg, #18181b 0%, #3f2318 55%, #9a3412 100%);
+    color: #ffffff;
+    padding: 3.4rem 1.5rem;
+    text-align: center;
+    border-bottom: 3px solid var(--terracotta);
+}
+
+.hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.hero-banner h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.45rem;
+}
+
+.role-title {
+    font-size: 1.12rem;
+    font-weight: 400;
+    color: #f4f4f5;
+    margin-bottom: 0.35rem;
+}
+
+.experience-note {
+    font-size: 0.9rem;
+    color: #fdba74;
+    font-weight: 500;
+}
+
+/* Sticky Navigation Strip */
+.sub-nav {
+    background-color: var(--nav-bg);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(24, 24, 27, 0.14);
+}
+
+.sub-nav ul {
+    list-style: none;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0.72rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+}
+
+.sub-nav a {
+    color: #fafafa;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
+}
+
+.sub-nav a:hover {
+    color: #fdba74;
+}
+
+.sub-nav .sep {
+    color: #71717a;
+    user-select: none;
+}
+
+/* Main Card Layout */
+.resume-container {
+    max-width: 960px;
+    margin: 1.85rem auto 2.5rem;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.resume-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.8rem 2.1rem;
+    box-shadow: 0 4px 16px rgba(24, 24, 27, 0.05);
+    border: 1px solid var(--divider);
+}
+
+.resume-card h2 {
+    color: var(--terracotta);
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 2px solid var(--terracotta-soft);
+}
+
+.resume-card > p {
+    color: var(--text-main);
+    font-size: 0.96rem;
+    margin-bottom: 0.85rem;
+}
+
+.resume-card > p:last-child {
+    margin-bottom: 0;
+}
+
+/* Skills Three-Column Strip with Left Accent */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.skill-box {
+    background-color: #fafaf9;
+    border: 1px solid var(--divider);
+    border-left: 4px solid var(--terracotta);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+}
+
+.skill-box h3 {
+    font-size: 0.96rem;
+    color: var(--ink-dark);
+    margin-bottom: 0.35rem;
+}
+
+.skill-box p {
+    font-size: 0.89rem;
+    color: var(--text-muted);
+}
+
+/* Experience & Education Entries */
+.resume-item {
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.3rem;
+    border-bottom: 1px solid var(--divider);
+}
+
+.resume-item.last-item {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.55rem;
+}
+
+.item-header h3 {
+    font-size: 1.06rem;
+    color: var(--ink-dark);
+}
+
+.org {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 0.1rem;
+}
+
+.date-tag {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--terracotta);
+    background-color: var(--terracotta-soft);
+    border: 1px solid var(--terracotta-border);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.resume-item ul {
+    padding-left: 1.25rem;
+    color: var(--text-main);
+    font-size: 0.94rem;
+}
+
+.resume-item li {
+    margin-bottom: 0.35rem;
+}
+
+/* Contact Row */
+.contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.94rem;
+}
+
+.contact-row a {
+    color: var(--terracotta);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-row a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    padding: 1.2rem 1rem 2.2rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .item-header {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .resume-card {
+        padding: 1.35rem 1.25rem;
+        border-radius: 10px;
+    }
+
+    .hero-banner h1 {
+        font-size: 1.9rem;
+    }
+}
