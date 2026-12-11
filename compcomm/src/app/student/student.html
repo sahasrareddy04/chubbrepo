@@ -1,0 +1,50 @@
+<div class="child-card">
+  <h2>Child Component – Update Marks</h2>
+  <hr class="divider" />
+
+  <div class="subject-row">
+    <span class="subject-name">Mathematics</span>
+    <div class="stepper">
+      <button type="button" class="step-btn" (click)="updateSubject('math', -1)" aria-label="Decrease Mathematics marks">
+        &minus;
+      </button>
+      <span class="score">{{ marks().math }}</span>
+      <button type="button" class="step-btn" (click)="updateSubject('math', 1)" aria-label="Increase Mathematics marks">
+        +
+      </button>
+    </div>
+  </div>
+  <br>
+
+  <div class="subject-row">
+    <span class="subject-name">Science</span>
+    <div class="stepper">
+      <button type="button" class="step-btn" (click)="updateSubject('science', -1)" aria-label="Decrease Science marks">
+        &minus;
+      </button>
+      <span class="score">{{ marks().science }}</span>
+      <button type="button" class="step-btn" (click)="updateSubject('science', 1)" aria-label="Increase Science marks">
+        +
+      </button>
+    </div>
+  </div>
+  <br>
+
+  <div class="subject-row">
+    <span class="subject-name">English</span>
+    <div class="stepper">
+      <button type="button" class="step-btn" (click)="updateSubject('english', -1)" aria-label="Decrease English marks">
+        &minus;
+      </button>
+      <span class="score">{{ marks().english }}</span>
+      <button type="button" class="step-btn" (click)="updateSubject('english', 1)" aria-label="Increase English marks">
+        +
+      </button>
+    </div>
+  </div>
+  <br>
+
+  <button type="button" class="reset-btn" (click)="onReset()">
+    Reset Marks
+  </button>
+</div>

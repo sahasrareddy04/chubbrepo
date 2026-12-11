@@ -1,0 +1,50 @@
+<div class="page-wrapper">
+  <div class="main-card">
+    <h1>Student Marks Management</h1>
+
+    <section class="summary-card">
+      <h2>Parent Component – Result Summary</h2>
+      <hr class="divider" />
+
+      <div class="summary-row">
+        <span class="label">Student Name:</span>
+        <span class="value">{{ studentName }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span class="label">Total Marks:</span>
+        <span class="value bold">{{ totalMarks }} / {{ maxMarks }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span class="label">Percentage:</span>
+        <span class="value bold">{{ percentage }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span class="label">Result:</span>
+        <span class="value status" [class.pass]="isPassed" [class.fail]="!isPassed">
+          {{ isPassed ? 'PASS' : 'FAIL' }}
+        </span>
+      </div>
+    </section>
+    <br>
+
+    <div class="io-indicators">
+      <span class="io-badge">
+        <span class="arrow down">&darr;</span>
+        <code>input()</code>
+      </span>
+      <span class="io-badge">
+        <span class="arrow up">&uarr;</span>
+        <code>output()</code>
+      </span>
+    </div>
+
+    <app-student
+      [marks]="marks()"
+      (markChange)="handleMarkChange($event)"
+      (resetMarks)="handleResetMarks()"
+    />
+  </div>
+</div>
