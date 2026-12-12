@@ -1,0 +1,86 @@
+<h2>Employee Directory</h2>
+
+<button type="button" (click)="toggleEmployees()">
+  {{ showEmployees ? 'Hide Employees' : 'Show Employees' }}
+</button>
+
+<button type="button" (click)="clearEmployees()">
+  Clear Employees
+</button>
+
+<hr />
+
+@if (showEmployees) {
+  <table border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>S.No.</th>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Category</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (emp of employees; track emp.id) {
+        <tr>
+          <td>{{ $index + 1 }}</td>
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.department }}</td>
+          <td>{{ emp.salary }}</td>
+          <td>
+            @if (emp.salary >= 75000) {
+              Senior
+            } @else if (emp.salary >= 50000) {
+              Mid-Level
+            } @else {
+              Junior
+            }
+          </td>
+          <td>
+            <button type="button" (click)="deleteEmployee(emp.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7">No employees available</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p>Employee list is hidden.</p>
+}
+
+<hr />
+
+<h2>Department Information</h2>
+
+<button type="button" (click)="changeDepartment('IT')">IT</button>
+<button type="button" (click)="changeDepartment('HR')">HR</button>
+<button type="button" (click)="changeDepartment('Finance')">Finance</button>
+<button type="button" (click)="changeDepartment('Sales')">Sales</button>
+<button type="button" (click)="changeDepartment('Other')">Other</button>
+
+@switch (selectedDepartment) {
+  @case ('IT') {
+    <p>Information Technology Department</p>
+  }
+  @case ('HR') {
+    <p>Human Resources Department</p>
+  }
+  @case ('Finance') {
+    <p>Finance and Accounting Department</p>
+  }
+  @case ('Sales') {
+    <p>Sales and Marketing Department</p>
+  }
+  @default {
+    <p>Unknown Department</p>
+  }
+}

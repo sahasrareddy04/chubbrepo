@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { Marks, Student } from './student/student';
+import { EmployeeList } from './student-list/student-list';
+import {ProductList} from './product-list/product-list';
 
 const INITIAL_MARKS: Marks = {
   math: 75,
@@ -10,7 +12,7 @@ const INITIAL_MARKS: Marks = {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Student],
+  imports: [Student, EmployeeList, ProductList],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

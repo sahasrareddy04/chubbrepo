@@ -1,0 +1,14 @@
+<div>
+  <h2>Calculator</h2>
+
+  <div>
+    <button type="button" (click)="onAdd()">Add</button>
+    <button type="button" (click)="onSub()">Sub</button>
+    <button type="button" (click)="onMul()">Mul</button>
+    <button type="button" (click)="onDiv()">Div</button>
+  </div>
+
+  @if (result !== null) {
+    <p><strong>{{ operationLabel }}:</strong> {{ result }}</p>
+  }
+</div>
