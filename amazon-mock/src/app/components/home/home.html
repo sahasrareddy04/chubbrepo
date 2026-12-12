@@ -1,0 +1,24 @@
+<p>home works!</p>
+<section class="home-page">
+  <div class="hero-banner">
+    <div class="hero-content">
+      <h1>Great Deals Every Day</h1>
+      <p>Explore electronics, fashion, workspace essentials, and more—mocked cleanly in Angular.</p>
+      <a routerLink="/products" class="hero-cta">Shop All Products</a>
+    </div>
+  </div>
+
+  <div class="deals-section">
+    <h2>Featured Picks for You</h2>
+    <div class="deals-grid">
+      @for (deal of featuredDeals; track deal.id) {
+        <div class="deal-card">
+          <img [src]="deal.image" [alt]="deal.title" />
+          <h3>{{ deal.title }}</h3>
+          <p class="deal-price">₹{{ deal.price.toLocaleString('en-IN') }}</p>
+          <a routerLink="/products" class="see-more">Browse in Products →</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<header class="navbar">
+  <div class="nav-left">
+    <a routerLink="/home" class="brand-logo">sahasrazone</a>
+
+    <nav class="nav-links">
+      <a routerLink="/home" routerLinkActive="active-link">Home</a>
+      <a routerLink="/products" routerLinkActive="active-link">Products</a>
+      <a routerLink="/about" routerLinkActive="active-link">About Us</a>
+      <a routerLink="/contact" routerLinkActive="active-link">Contact Us</a>
+    </nav>
+  </div>
+
+  <form class="search-box" (submit)="onSearchSubmit($event)">
+    <input
+      type="text"
+      placeholder="Search products, brands, categories..."
+      [value]="searchQuery()"
+      (input)="onSearchInput($event)"
+      aria-label="Search products"
+    />
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="nav-right">
+    <a routerLink="/cart" routerLinkActive="active-link" class="cart-link">
+      Cart ({{ cartCount() }})
+    </a>
+  </div>
+</header>

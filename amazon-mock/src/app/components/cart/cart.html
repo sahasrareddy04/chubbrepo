@@ -1,0 +1,106 @@
+<section class="cart-page">
+  <h1>Shopping Cart</h1>
+
+  @if (orderPlaced()) {
+    <div class="order-success">
+      <h2>ORDER PLACED SUCCESSFULLY</h2>
+      <p>Thank you for shopping with amazon.mock. Your mock payment was processed.</p>
+      <a routerLink="/products" class="primary-btn">Continue Shopping</a>
+    </div>
+  } @else if (items().length === 0) {
+    <div class="empty-cart">
+      <p>Your cart is currently empty.</p>
+      <a routerLink="/products" class="primary-btn">Explore Products</a>
+    </div>
+  } @else {
+    <div class="cart-layout">
+      <div class="cart-items">
+        @for (entry of items(); track entry.product.id) {
+          <div class="cart-item">
+            <img [src]="entry.product.image" [alt]="entry.product.title" />
+
+            <div class="item-details">
+              <h3>{{ entry.product.title }}</h3>
+              <p class="item-category">{{ entry.product.category }}</p>
+              <p class="item-price">
+                ₹{{ entry.product.price.toLocaleString('en-IN') }} each
+              </p>
+
+              <div class="item-actions">
+                <div class="qty-controls">
+                  <button type="button" (click)="decreaseQty(entry.product.id)">-</button>
+                  <span>{{ entry.quantity }}</span>
+                  <button type="button" (click)="increaseQty(entry.product.id)">+</button>
+                </div>
+
+                <button
+                  type="button"
+                  class="remove-btn"
+                  (click)="remove(entry.product.id)"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+
+            <div class="item-subtotal">
+              ₹{{ (entry.product.price * entry.quantity).toLocaleString('en-IN') }}
+            </div>
+          </div>
+        }
+      </div>
+
+      <aside class="cart-summary">
+        <h2>Order Summary</h2>
+        <p>Total Items: <strong>{{ totalItems() }}</strong></p>
+        <p class="summary-total">
+          Subtotal: <strong>₹{{ totalPrice().toLocaleString('en-IN') }}</strong>
+        </p>
+
+        @if (!showPaymentForm()) {
+          <button type="button" class="checkout-btn" (click)="openMockPayment()">
+            Proceed to Mock Payment
+          </button>
+        } @else {
+          <form class="mock-payment-box" (submit)="completeMockPayment($event)">
+            <h3>Mock Payment</h3>
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="payMethod"
+                value="UPI (Mock)"
+                [checked]="paymentMethod() === 'UPI (Mock)'"
+                (change)="paymentMethod.set('UPI (Mock)')"
+              />
+              UPI (Mock)
+            </label>
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="payMethod"
+                value="Credit / Debit Card (Mock)"
+                [checked]="paymentMethod() === 'Credit / Debit Card (Mock)'"
+                (change)="paymentMethod.set('Credit / Debit Card (Mock)')"
+              />
+              Card (Mock)
+            </label>
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="payMethod"
+                value="Cash on Delivery"
+                [checked]="paymentMethod() === 'Cash on Delivery'"
+                (change)="paymentMethod.set('Cash on Delivery')"
+              />
+              Cash on Delivery
+            </label>
+
+            <button type="submit" class="checkout-btn">
+              Pay ₹{{ totalPrice().toLocaleString('en-IN') }} (Mock)
+            </button>
+          </form>
+        }
+      </aside>
+    </div>
+  }
+</section>

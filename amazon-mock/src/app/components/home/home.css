@@ -1,0 +1,84 @@
+.home-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+
+.hero-banner {
+  background: linear-gradient(120deg, #232f3e 0%, #37475a 65%, #febd69 180%);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 48px 32px;
+  margin-bottom: 28px;
+}
+
+.hero-content h1 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+}
+
+.hero-content p {
+  margin: 0 0 20px;
+  color: #e5e7eb;
+  max-width: 540px;
+}
+
+.hero-cta {
+  display: inline-block;
+  background-color: #ff9900;
+  color: #111111;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+}
+
+.deals-section h2 {
+  margin-bottom: 16px;
+}
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.deal-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deal-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.deal-card h3 {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.deal-price {
+  font-weight: 700;
+  margin: 0;
+}
+
+.see-more {
+  margin-top: auto;
+  color: #007185;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.see-more:hover {
+  text-decoration: underline;
+  color: #c7511f;
+}

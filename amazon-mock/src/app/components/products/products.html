@@ -1,0 +1,92 @@
+
+<section class="products-page">
+  <div class="toolbar">
+    <div class="category-pills">
+      @for (cat of categories; track cat) {
+        <button
+          type="button"
+          class="pill"
+          [class.active]="selectedCategory() === cat"
+          (click)="selectCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    @if (searchQuery() || selectedCategory() !== 'All') {
+      <button type="button" class="clear-btn" (click)="clearSearch()">
+        Reset Filters
+      </button>
+    }
+  </div>
+
+  <div class="results-header">
+    <h2>
+      @if (searchQuery()) {
+        Results for "{{ searchQuery() }}"
+      } @else {
+        {{ selectedCategory() === 'All' ? 'All Products' : selectedCategory() }}
+      }
+    </h2>
+    <span>{{ filteredProducts().length }} item(s) found</span>
+  </div>
+
+  @if (filteredProducts().length === 0) {
+    <div class="empty-state">
+      <p>No matching products found.</p>
+      <button type="button" class="clear-btn" (click)="clearSearch()">
+        Show All Products
+      </button>
+    </div>
+  } @else {
+    <div class="product-grid">
+      @for (item of filteredProducts(); track item.id) {
+        <article class="product-card">
+          <div class="image-wrapper">
+            <img [src]="item.image" [alt]="item.title" />
+          </div>
+
+          <div class="product-body">
+            <span class="category-tag">{{ item.category }}</span>
+            <h3 class="product-title">{{ item.title }}</h3>
+            <p class="rating">★ {{ item.rating }} / 5</p>
+            <p class="price">₹{{ item.price.toLocaleString('en-IN') }}</p>
+            <p class="description">{{ item.description }}</p>
+
+            @let qty = getQuantity(item.id);
+
+@if (qty > 0) {
+  <div class="card-qty-controls">
+    <button
+      type="button"
+      aria-label="Decrease quantity"
+      (click)="decreaseQty(item.id)"
+    >
+      -
+    </button>
+    <span class="qty-count">{{ qty }} in cart</span>
+    <button
+      type="button"
+      aria-label="Increase quantity"
+      (click)="increaseQty(item.id)"
+    >
+      +
+    </button>
+  </div>
+} @else {
+  <button
+    type="button"
+    class="add-cart-btn"
+    (click)="onAddToCart(item)"
+  >
+    Add to Cart
+  </button>
+}
+              
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
