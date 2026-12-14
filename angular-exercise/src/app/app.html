@@ -1,0 +1,126 @@
+<!-- Exercise 2: Student Grades -->
+<h2>Exercise 2: Student Grades</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Marks</th>
+      <th>Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (student of students; track student.name) {
+      <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.marks }}</td>
+        <td>
+          @if (student.marks >= 90) {
+            A+
+          } @else if (student.marks >= 75) {
+            A
+          } @else if (student.marks >= 60) {
+            B
+          } @else if (student.marks >= 35) {
+            C
+          } @else {
+            Fail
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<hr />
+
+<!-- Exercise 3: Product Stock Status -->
+<h2>Exercise 3: Product Stock Status</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Product</th>
+      <th>Stock</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of products; track product.id) {
+      <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.stock }}</td>
+        <td>
+          @if (product.stock > 5) {
+            <span style="color: green; font-weight: bold;">In Stock</span>
+          } @else if (product.stock >= 1) {
+            <span style="color: orange; font-weight: bold;">Low Stock</span>
+          } @else {
+            <span style="color: red; font-weight: bold;">Out of Stock</span>
+          }
+        </td>
+        <td>
+          <button
+            type="button"
+            [disabled]="product.stock === 0"
+            (click)="purchaseProduct(product)"
+          >
+            Purchase
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<hr />
+
+<!-- Exercise 4: Day of the Week -->
+<h2>Exercise 4: Day of the Week</h2>
+<div>
+  @for (num of days; track num) {
+    <button type="button" (click)="setDay(num)">{{ num }}</button>
+  }
+  <button type="button" (click)="setDay(0)">0 (Invalid)</button>
+</div>
+
+<p>
+  Selected Value ({{ day }}):
+  <strong>
+    @switch (day) {
+      @case (1) { Monday }
+      @case (2) { Tuesday }
+      @case (3) { Wednesday }
+      @case (4) { Thursday }
+      @case (5) { Friday }
+      @case (6) { Saturday }
+      @case (7) { Sunday }
+      @default { Invalid Day }
+    }
+  </strong>
+</p>
+
+<hr />
+
+<!-- Exercise 5: City Management -->
+<h2>Exercise 5: City Management</h2>
+<div>
+  <button type="button" (click)="toggleVisibility()">
+    {{ showList ? 'Hide' : 'Show' }}
+  </button>
+  <button type="button" (click)="clearAll()">Clear All</button>
+</div>
+
+@if (showList) {
+  <ul>
+    @for (city of cities; track city; let i = $index) {
+      <li>
+        {{ i + 1 }}. {{ city }}
+        <button type="button" (click)="deleteCity(i)">Delete</button>
+      </li>
+    } @empty {
+      <li>No cities available</li>
+    }
+  </ul>
+}

@@ -1,0 +1,52 @@
+<h2>Employee Skills Registration</h2>
+
+<form [formGroup]="employeeForm"
+      (ngSubmit)="submitForm()">
+
+    <label>Employee Name:</label>
+    <input type="text" formControlName="name">
+
+    <h3>Technical Skills</h3>
+
+    <div formArrayName="skills">
+
+        @for (skill of skills.controls; track skill) {
+
+            <div>
+
+                <label>Skill {{ $index + 1 }}:</label>
+
+                <input type="text"
+                       [formControlName]="$index">
+
+                <button type="button"
+                        (click)="removeSkill($index)">
+                    Remove
+                </button>
+
+            </div>
+
+            <br>
+
+        } @empty {
+            <p>No skills added.</p>
+        }
+
+    </div>
+
+    <button type="button" (click)="addSkill()">
+        Add Skill
+    </button>
+
+    <br><br>
+
+    <button type="submit"
+            [disabled]="employeeForm.invalid">
+        Submit
+    </button>
+
+</form>
+
+<hr>
+
+<h3>Live Form Data</h3>
