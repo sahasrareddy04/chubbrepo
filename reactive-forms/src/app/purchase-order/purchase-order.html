@@ -1,0 +1,71 @@
+<h2>Purchase Order</h2>
+
+<form [formGroup]="orderForm"
+      (ngSubmit)="submitOrder()">
+
+    <label>Customer Name:</label>
+
+    <input type="text" formControlName="customerName">
+
+    <h3>Products</h3>
+
+    <div formArrayName="products">
+
+        @for (product of products.controls; track product) {
+
+            <fieldset [formGroupName]="$index">
+
+                <legend>Product {{ $index + 1 }}</legend>
+
+                <label>Product Name:</label>
+                <input type="text" formControlName="name">
+
+                <br><br>
+
+                <label>Price:</label>
+                <input type="number" formControlName="price">
+
+                <br><br>
+
+                <label>Quantity:</label>
+                <input type="number" formControlName="quantity">
+
+                <br><br>
+
+                <button type="button"
+                        (click)="removeProduct($index)">
+                    Remove Product
+                </button>
+
+            </fieldset>
+
+            <br>
+
+        } @empty {
+
+            <p>No products added.</p>
+
+        }
+
+    </div>
+
+    <button type="button" (click)="addProduct()">
+        Add Product
+    </button>
+
+    <p>Total Products: {{ products.length }}</p>
+
+    <h3>Total Amount: ₹{{ totalAmount }}</h3>
+
+    <button type="submit"
+            [disabled]="orderForm.invalid || products.length === 0">
+        Submit Order
+    </button>
+
+</form>
+
+<hr>
+
+<h3>Live Form Data</h3>
+
+<pre>{{ orderForm.value | json }}</pre>

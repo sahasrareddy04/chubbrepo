@@ -1,0 +1,137 @@
+.card-container {
+  max-width: 720px;
+  margin: 24px auto;
+  background: #ffffff;
+  border: 1px solid #e2e6ec;
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.header-banner {
+  background: #1a337e;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 20px;
+}
+
+.form-body {
+  padding: 20px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.field-group label {
+  font-size: 13px;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.field-group input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #111827;
+}
+
+.experience-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fafafa;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.exp-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #111827;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.remove-btn:hover {
+  text-decoration: underline;
+}
+
+.two-col-row {
+  display: flex;
+  gap: 16px;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.add-btn:hover {
+  background: #f3f4f6;
+}
+
+.summary-section {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
+  margin-bottom: 18px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #111827;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1a337e;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #142863;
+}
+
+.output-box {
+  margin: 0 20px 20px;
+  padding: 12px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  font-size: 12px;
+  overflow-x: auto;
+}

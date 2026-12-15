@@ -1,0 +1,97 @@
+<div class="card-container">
+  <div class="header-banner">Employee Work Experience</div>
+
+  <form [formGroup]="experienceForm" (ngSubmit)="onSubmit()" class="form-body">
+    <!-- Employee Name -->
+    <div class="field-group">
+      <label for="employeeName">Employee Name</label>
+      <input id="employeeName" type="text" formControlName="employeeName" />
+    </div>
+
+    <!-- Email -->
+    <div class="field-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+    </div>
+
+    <!-- Dynamic Experience Cards -->
+    <div formArrayName="experiences">
+      @for (expGroup of experiences.controls; track expGroup; let i = $index) {
+        <div [formGroupName]="i" class="experience-card">
+          <div class="exp-header">
+            <span class="exp-title">Experience {{ i + 1 }}</span>
+            <button
+              type="button"
+              class="remove-btn"
+              (click)="removeExperience(i)"
+            >
+              Remove
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label [for]="'companyName-' + i">Company Name</label>
+            <input
+              [id]="'companyName-' + i"
+              type="text"
+              formControlName="companyName"
+            />
+          </div>
+
+          <div class="field-group">
+            <label [for]="'designation-' + i">Designation</label>
+            <input
+              [id]="'designation-' + i"
+              type="text"
+              formControlName="designation"
+            />
+          </div>
+
+          <div class="two-col-row">
+            <div class="field-group">
+              <label [for]="'years-' + i">Years of Experience</label>
+              <input
+                [id]="'years-' + i"
+                type="number"
+                formControlName="yearsOfExperience"
+              />
+            </div>
+
+            <div class="field-group">
+              <label [for]="'salary-' + i">Previous Salary</label>
+              <input
+                [id]="'salary-' + i"
+                type="number"
+                formControlName="previousSalary"
+              />
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- + Add Experience -->
+    <button type="button" class="add-btn" (click)="addExperience()">
+      + Add Experience
+    </button>
+
+    <!-- Summary Totals -->
+    <div class="summary-section">
+      <div class="summary-row">
+        <span>Total Companies</span>
+        <strong>{{ totalCompanies }}</strong>
+      </div>
+      <div class="summary-row">
+        <span>Total Experience</span>
+        <strong>{{ totalExperience }} Years</strong>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="submit-btn">Submit</button>
+  </form>
+
+  @if (submittedPayload) {
+    <pre class="output-box">{{ submittedPayload | json }}</pre>
+  }
+</div>
