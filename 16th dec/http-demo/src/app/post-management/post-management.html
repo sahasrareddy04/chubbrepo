@@ -1,0 +1,92 @@
+<div class="post-manager">
+  <header class="header">
+    <h2>Post Management ({{ postCount() }})</h2>
+    <button type="button" (click)="loadPosts()" [disabled]="loading()">
+      Refresh Posts
+    </button>
+  </header>
+
+  @if (loading()) {
+    <p class="banner info">Loading...</p>
+  }
+  @if (error(); as err) {
+    <p class="banner error">{{ err }}</p>
+  }
+  @if (message(); as msg) {
+    <p class="banner success">{{ msg }}</p>
+  }
+
+  <!-- Retrieve Post by ID -->
+  <section class="card">
+    <h3>Get Post by ID</h3>
+    <div class="row">
+      <input
+        type="text"
+        placeholder="Enter Post ID (e.g., 1)"
+        [ngModel]="searchId()"
+        (ngModelChange)="searchId.set($event)"
+        (keyup.enter)="getPostById()"
+      />
+      <button type="button" (click)="getPostById()" [disabled]="loading()">
+        Fetch Post
+      </button>
+    </div>
+
+    @if (selectedPost(); as post) {
+      <div class="detail-box">
+        <strong>#{{ post.id }} — {{ post.title }}</strong>
+        <p>{{ post.body }}</p>
+        <div class="actions">
+          <button type="button" (click)="editPost(post)">Edit</button>
+          <button type="button" (click)="deletePost(post.id)">Delete</button>
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- Create / Update Form -->
+  <section class="card">
+    <h3>{{ isEditing() ? 'Update Post #' + editingId() : 'Create Post' }}</h3>
+    <div class="form-stack">
+      <input
+        type="text"
+        placeholder="Post title"
+        [ngModel]="title()"
+        (ngModelChange)="title.set($event)"
+      />
+      <textarea
+        rows="3"
+        placeholder="Post body"
+        [ngModel]="body()"
+        (ngModelChange)="body.set($event)"
+      ></textarea>
+      <div class="actions">
+        <button type="button" (click)="savePost()" [disabled]="loading()">
+          {{ isEditing() ? 'Update Post' : 'Create Post' }}
+        </button>
+        @if (isEditing()) {
+          <button type="button" (click)="resetForm()">Cancel</button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- All Posts -->
+  <section class="card">
+    <h3>All Posts</h3>
+    @for (post of posts(); track post.id) {
+      <div class="post-item">
+        <div>
+          <strong>#{{ post.id }}: {{ post.title }}</strong>
+          <p>{{ post.body }}</p>
+        </div>
+        <div class="actions">
+          <button type="button" (click)="editPost(post)">Edit</button>
+          <button type="button" (click)="deletePost(post.id)">Delete</button>
+        </div>
+      </div>
+    } @empty {
+      <p>No posts found.</p>
+    }
+  </section>
+</div>
