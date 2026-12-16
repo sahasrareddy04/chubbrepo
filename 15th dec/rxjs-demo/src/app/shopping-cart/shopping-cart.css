@@ -1,0 +1,182 @@
+.demo-container {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+}
+
+.cart-card {
+  width: 100%;
+  max-width: 720px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.cart-icon {
+  font-size: 22px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.count-panel {
+  background: #fafafa;
+  border-radius: 10px;
+  padding: 24px 16px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.count-label {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.count-number {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-remove,
+.btn-add {
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-remove {
+  background: #ffffff;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+.btn-remove:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-add {
+  background: #0f1115;
+  color: #ffffff;
+  border: 1px solid #0f1115;
+}
+
+.subscribers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.subscriber-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.subscriber-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sub-status {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.sub-value {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.btn-subscribe {
+  width: 100%;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-subscribe:hover {
+  background: #f9fafb;
+}
+
+.console-box {
+  background: #141619;
+  color: #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-height: 110px;
+  max-height: 180px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.console-title {
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.console-empty {
+  color: #6b7280;
+}
+
+.console-line {
+  font-family: Consolas, monospace;
+  line-height: 1.5;
+}
+
+.btn-reset {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  background: #f9fafb;
+}
+
+@media (max-width: 600px) {
+  .subscribers-grid {
+    grid-template-columns: 1fr;
+  }
+}

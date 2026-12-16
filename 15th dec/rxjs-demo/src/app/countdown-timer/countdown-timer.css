@@ -1,0 +1,77 @@
+.timer-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.timer-card {
+  width: 100%;
+  max-width: 600px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.title {
+  margin: 0 0 25px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.time-display {
+  font-size: 64px;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: 2px;
+  margin: 15px 0 25px 0;
+}
+
+.status-text {
+  font-size: 15px;
+  color: #555555;
+  margin: 0 0 25px 0;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background-color: #218838;
+}
+
+.btn-stop {
+  background-color: #a71d2a;
+}
+
+.btn-reset {
+  background-color: #495464;
+}

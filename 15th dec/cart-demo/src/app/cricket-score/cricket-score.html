@@ -1,0 +1,41 @@
+<div class="wrapper">
+  <div class="outer-card">
+    <div class="scoreboard">
+      <h2 class="board-title">Live Cricket Score</h2>
+      <div class="score-value">{{ currentScore() }}</div>
+      <p class="runs-label">Total Runs</p>
+
+      <div class="run-buttons">
+        <button type="button" class="btn-run" (click)="addRuns(1)">+1</button>
+        <button type="button" class="btn-run" (click)="addRuns(4)">+4</button>
+        <button type="button" class="btn-run" (click)="addRuns(6)">+6</button>
+      </div>
+
+      <button type="button" class="btn-reset" (click)="resetScore()">
+        Reset Score
+      </button>
+    </div>
+
+    <div class="subscribers-row">
+      <div class="sub-card">
+        <h3>Subscriber 1</h3>
+        <div class="sub-score">
+          {{ sub1Score() !== null ? sub1Score() : '&mdash;' }}
+        </div>
+        <button type="button" class="btn-sub" (click)="toggleSub1()">
+          {{ sub1Active() ? 'Unsubscribe' : 'Subscribe' }}
+        </button>
+      </div>
+
+      <div class="sub-card">
+        <h3>Subscriber 2</h3>
+        <div class="sub-score">
+          {{ sub2Score() !== null ? sub2Score() : '&mdash;' }}
+        </div>
+        <button type="button" class="btn-sub" (click)="toggleSub2()">
+          {{ sub2Active() ? 'Unsubscribe' : 'Subscribe' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

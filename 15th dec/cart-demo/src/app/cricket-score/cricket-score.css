@@ -1,0 +1,132 @@
+.wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.outer-card {
+  width: 100%;
+  max-width: 720px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.scoreboard {
+  background-color: #1c3d28;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 32px 20px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.board-title {
+  margin: 0 0 18px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.score-value {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.runs-label {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  color: #d1fae5;
+}
+
+.run-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.btn-run {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-run:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.btn-reset {
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-reset:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.subscribers-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.sub-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.sub-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.sub-score {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 14px;
+}
+
+.btn-sub {
+  padding: 8px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-sub:hover {
+  background-color: #f9fafb;
+}
+
+@media (max-width: 600px) {
+  .subscribers-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,86 @@
+<div class="demo-container">
+  <div class="cart-card">
+    <div class="header">
+      <span class="cart-icon" aria-hidden="true">🛒</span>
+      <h2>Shopping Cart</h2>
+    </div>
+
+    <div class="count-panel">
+      <p class="count-label">Current Cart Count</p>
+      <div class="count-number">{{ cartCount() }}</div>
+
+      <div class="action-buttons">
+        <button
+          type="button"
+          class="btn-remove"
+          (click)="removeProduct()"
+          [disabled]="cartCount() === 0"
+        >
+          &minus; Remove
+        </button>
+        <button
+          type="button"
+          class="btn-add"
+          (click)="addProduct()"
+        >
+          + Add Product
+        </button>
+      </div>
+    </div>
+
+    <div class="subscribers-grid">
+      <div class="subscriber-card">
+        <h3>Subscriber 1</h3>
+        <p class="sub-status">
+          {{ sub1Active() ? 'Subscribed' : 'Not subscribed' }}
+        </p>
+        <div class="sub-value">
+          {{ sub1Value() !== null ? sub1Value() : '&mdash;' }}
+        </div>
+        <button
+          type="button"
+          class="btn-subscribe"
+          (click)="toggleSub1()"
+        >
+          {{ sub1Active() ? 'Unsubscribe' : 'Subscribe' }}
+        </button>
+      </div>
+
+      <div class="subscriber-card">
+        <h3>Subscriber 2</h3>
+        <p class="sub-status">
+          {{ sub2Active() ? 'Subscribed' : 'Not subscribed' }}
+        </p>
+        <div class="sub-value">
+          {{ sub2Value() !== null ? sub2Value() : '&mdash;' }}
+        </div>
+        <button
+          type="button"
+          class="btn-subscribe"
+          (click)="toggleSub2()"
+        >
+          {{ sub2Active() ? 'Unsubscribe' : 'Subscribe' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="console-box">
+      <div class="console-title">Console output</div>
+      @if (logs().length === 0) {
+        <div class="console-empty">No subscriber output yet.</div>
+      } @else {
+        @for (line of logs(); track $index) {
+          <div class="console-line">{{ line }}</div>
+        }
+      }
+    </div>
+
+    <button
+      type="button"
+      class="btn-reset"
+      (click)="resetDemo()"
+    >
+      Reset Demo
+    </button>
+  </div>
+</div>
