@@ -1,0 +1,22 @@
+<h1>Lifecycle Hooks Demonstration</h1>
+
+<button (click)="showComponent()">
+    Create Component
+</button>
+
+<button (click)="increaseSalary()">
+    Increase Salary
+</button>
+
+<button (click)="hideComponent()">
+    Destroy Component
+</button>
+
+<hr>
+
+@if (showEmployee()) {
+
+    <app-employee [salary]="salary()">
+    </app-employee>
+
+}
